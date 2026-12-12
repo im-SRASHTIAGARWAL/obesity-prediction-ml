@@ -1,10 +1,22 @@
-
+# Python & Virtual Environments
 __pycache__/
-.ipynb_checkpoints/
-*.pyc
-.env
+*.py[cod]
+*$py.class
+.Python
 venv/
 .venv/
-.DS_Store
+env/
+.env
+.env.*
 
-*.py[cod]
+# Jupyter & Caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Cached Dataset (can be fetched via ucimlrepo ID 544)
+data/obesity_dataset.csv

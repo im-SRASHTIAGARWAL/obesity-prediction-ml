@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Obesity Prediction AI — ML Health & Lifestyle Assessment</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="brand" onclick="navigateTo('home')">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">Obesity Prediction AI</span>
+            <span class="brand-sub">ML Health &amp; Lifestyle Tool</span>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" data-nav="home" onclick="navigateTo('home')">Home</button>
+          <button class="nav-btn" data-nav="predict" onclick="navigateTo('predict')">Assessment</button>
+          <button class="nav-btn" data-nav="insights" onclick="navigateTo('insights')">Model &amp; Data</button>
+        </nav>
+
+        <button class="btn-primary" onclick="navigateTo('predict')">Check Your Health</button>
+      </div>
+    </header>
+
+    <main id="app-root"></main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="alert-warning">
+          <strong>Educational Disclaimer:</strong> Obesity Prediction AI is an educational Machine Learning
+          application trained on the UCI Machine Learning Repository Obesity dataset (ID: 544). It is
+          <strong>not a medical diagnosis system</strong> and should not replace professional medical advice.
+        </div>
+        <div class="footer-meta">
+          <span>Powered by Tuned Random Forest (scikit-learn StandardScaler + OneHotEncoder pipeline)</span>
+          <span>Dataset: UCI ML Repository #544 (2,111 records, 16 features, 7 classes)</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

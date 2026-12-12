@@ -1,0 +1,253 @@
+{
+  "primary_model": "Tuned Random Forest",
+  "accuracy_percent": 94.09,
+  "macro_f1": 0.9408,
+  "classes": [
+    "Insufficient_Weight",
+    "Normal_Weight",
+    "Obesity_Type_I",
+    "Obesity_Type_II",
+    "Obesity_Type_III",
+    "Overweight_Level_I",
+    "Overweight_Level_II"
+  ],
+  "feature_order": [
+    "Gender",
+    "Age",
+    "Height",
+    "Weight",
+    "family_history_with_overweight",
+    "FAVC",
+    "FCVC",
+    "NCP",
+    "CAEC",
+    "SMOKE",
+    "CH2O",
+    "SCC",
+    "FAF",
+    "TUE",
+    "CALC",
+    "MTRANS"
+  ],
+  "numerical_features": [
+    "Age",
+    "Height",
+    "Weight",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE"
+  ],
+  "categorical_features": [
+    "Gender",
+    "family_history_with_overweight",
+    "FAVC",
+    "CAEC",
+    "SMOKE",
+    "SCC",
+    "CALC",
+    "MTRANS"
+  ],
+  "dataset": {
+    "name": "Estimation of Obesity Levels Based on Eating Habits and Physical Condition",
+    "source": "UCI Machine Learning Repository (ID: 544)",
+    "total_records": 2111,
+    "train_records": 1688,
+    "test_records": 423,
+    "num_features": 16,
+    "num_classes": 7,
+    "class_distribution": {
+      "Obesity_Type_I": 351,
+      "Obesity_Type_III": 324,
+      "Obesity_Type_II": 297,
+      "Overweight_Level_I": 290,
+      "Overweight_Level_II": 290,
+      "Normal_Weight": 287,
+      "Insufficient_Weight": 272
+    },
+    "bmi_by_category": {
+      "Insufficient_Weight": {
+        "count": 272,
+        "min": 13.0,
+        "mean": 17.4,
+        "max": 19.08
+      },
+      "Normal_Weight": {
+        "count": 287,
+        "min": 18.49,
+        "mean": 22.01,
+        "max": 24.91
+      },
+      "Obesity_Type_I": {
+        "count": 351,
+        "min": 29.91,
+        "mean": 32.26,
+        "max": 35.17
+      },
+      "Obesity_Type_II": {
+        "count": 297,
+        "min": 34.05,
+        "mean": 36.72,
+        "max": 39.79
+      },
+      "Obesity_Type_III": {
+        "count": 324,
+        "min": 36.77,
+        "mean": 42.27,
+        "max": 50.81
+      },
+      "Overweight_Level_I": {
+        "count": 290,
+        "min": 22.83,
+        "mean": 25.99,
+        "max": 28.77
+      },
+      "Overweight_Level_II": {
+        "count": 290,
+        "min": 25.71,
+        "mean": 28.22,
+        "max": 30.36
+      }
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "Weight",
+      "importance": 0.2746
+    },
+    {
+      "feature": "Age",
+      "importance": 0.0901
+    },
+    {
+      "feature": "FCVC",
+      "importance": 0.0828
+    },
+    {
+      "feature": "Height",
+      "importance": 0.0825
+    },
+    {
+      "feature": "NCP",
+      "importance": 0.0503
+    },
+    {
+      "feature": "TUE",
+      "importance": 0.0458
+    },
+    {
+      "feature": "FAF",
+      "importance": 0.0452
+    },
+    {
+      "feature": "CH2O",
+      "importance": 0.0445
+    },
+    {
+      "feature": "Gender_Male",
+      "importance": 0.0403
+    },
+    {
+      "feature": "Gender_Female",
+      "importance": 0.0344
+    },
+    {
+      "feature": "CALC_Sometimes",
+      "importance": 0.0236
+    },
+    {
+      "feature": "family_history_with_overweight_yes",
+      "importance": 0.0219
+    }
+  ],
+  "classification_report": {
+    "Insufficient_Weight": {
+      "precision": 1.0,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9714285714285714,
+      "support": 54.0
+    },
+    "Normal_Weight": {
+      "precision": 0.7910447761194029,
+      "recall": 0.9137931034482759,
+      "f1-score": 0.848,
+      "support": 58.0
+    },
+    "Obesity_Type_I": {
+      "precision": 0.9571428571428572,
+      "recall": 0.9571428571428572,
+      "f1-score": 0.9571428571428572,
+      "support": 70.0
+    },
+    "Obesity_Type_II": {
+      "precision": 1.0,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9915966386554622,
+      "support": 60.0
+    },
+    "Obesity_Type_III": {
+      "precision": 1.0,
+      "recall": 0.9846153846153847,
+      "f1-score": 0.9922480620155039,
+      "support": 65.0
+    },
+    "Overweight_Level_I": {
+      "precision": 0.8771929824561403,
+      "recall": 0.8620689655172413,
+      "f1-score": 0.8695652173913043,
+      "support": 58.0
+    },
+    "Overweight_Level_II": {
+      "precision": 0.9818181818181818,
+      "recall": 0.9310344827586207,
+      "f1-score": 0.9557522123893806,
+      "support": 58.0
+    },
+    "accuracy": 0.9408983451536643,
+    "macro avg": {
+      "precision": 0.943885542505226,
+      "recall": 0.9394903673228797,
+      "f1-score": 0.94081907986044,
+      "support": 423.0
+    },
+    "weighted avg": {
+      "precision": 0.9449249279972483,
+      "recall": 0.9408983451536643,
+      "f1-score": 0.9420838679308701,
+      "support": 423.0
+    }
+  },
+  "notebook_model_comparison": [
+    {
+      "model": "BMI-only Decision Tree",
+      "accuracy": 96.22,
+      "note": "Exploratory experiment using only BMI"
+    },
+    {
+      "model": "Tuned Random Forest",
+      "accuracy": 94.09,
+      "note": "Primary production model (all 16 features)"
+    },
+    {
+      "model": "Baseline Random Forest",
+      "accuracy": 93.62,
+      "note": "Default 100 trees"
+    },
+    {
+      "model": "Tuned Decision Tree",
+      "accuracy": 91.73,
+      "note": "Single tree classifier"
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 87.47,
+      "note": "Linear baseline"
+    },
+    {
+      "model": "Tuned KNN (K=3)",
+      "accuracy": 85.8,
+      "note": "Distance-based classifier"
+    }
+  ]
+}
