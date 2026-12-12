@@ -76,7 +76,7 @@ An end-to-end **Machine Learning web application** that predicts an individual's
 
 ## Model Comparison & Verified Performance
 
-Evaluated on the stratified 20% test split (`423` samples) in [Obesity_Prediction.ipynb](Obesity_Prediction.ipynb):
+Evaluated on the stratified 20% test split (`423` samples) in [notebooks/Obesity_Prediction.ipynb](notebooks/Obesity_Prediction.ipynb):
 
 | Model | Test Accuracy | Notes |
 |---|---|---|
@@ -111,7 +111,8 @@ obesity-prediction-ml/
 │   └── verify_http.py       # End-to-end HTTP server verification
 ├── data/
 │   └── README.md            # Dataset documentation (UCI ID 544)
-├── Obesity_Prediction.ipynb # Original EDA, training, tuning & evaluation notebook
+├── notebooks/
+│   └── Obesity_Prediction.ipynb # Original EDA, training, tuning & evaluation notebook
 ├── requirements.txt         # Notebook dependencies
 ├── requirements-app.txt     # Web application runtime dependencies (scikit-learn==1.6.1)
 ├── Procfile                 # Deployment start command
@@ -146,6 +147,8 @@ obesity-prediction-ml/
 
 4. **Open in your browser**
    Visit `http://127.0.0.1:8000`.
+
+> **Deployment Note:** If deploying to a PaaS platform (e.g., Render, Railway, Heroku), set the build/install command to `pip install -r requirements-app.txt` (instead of `requirements.txt`, which is for the Jupyter notebook) and use the `Procfile` start command: `uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}`.
 
 ---
 

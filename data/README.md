@@ -48,7 +48,7 @@ Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, Google Colab.
 
 1. Clone this repository.
 2. Install dependencies using `pip install -r requirements.txt`.
-3. Open `notebooks/obesity_prediction.ipynb` in Jupyter or Google Colab.
+3. Open `notebooks/Obesity_Prediction.ipynb` in Jupyter or Google Colab.
 4. Execute the notebook cells sequentially.
 
 ## Important Note
