@@ -1,0 +1,181 @@
+{
+  "note": "SHAP values quantify statistical model feature attributions, NOT causal or clinical effects.",
+  "models": {
+    "full_feature": {
+      "method": "PermutationExplainer (35-row stratified training background)",
+      "feature_order": [
+        "Age",
+        "Height",
+        "Weight",
+        "FCVC",
+        "NCP",
+        "CH2O",
+        "FAF",
+        "TUE",
+        "Gender",
+        "family_history_with_overweight",
+        "FAVC",
+        "CAEC",
+        "SMOKE",
+        "SCC",
+        "CALC",
+        "MTRANS"
+      ],
+      "ranked_importance": [
+        {
+          "feature": "Weight",
+          "mean_abs_shap": 0.18567
+        },
+        {
+          "feature": "Height",
+          "mean_abs_shap": 0.04887
+        },
+        {
+          "feature": "Gender",
+          "mean_abs_shap": 0.03737
+        },
+        {
+          "feature": "Age",
+          "mean_abs_shap": 0.01254
+        },
+        {
+          "feature": "CH2O",
+          "mean_abs_shap": 0.01199
+        },
+        {
+          "feature": "CALC",
+          "mean_abs_shap": 0.00812
+        },
+        {
+          "feature": "TUE",
+          "mean_abs_shap": 0.006
+        },
+        {
+          "feature": "FCVC",
+          "mean_abs_shap": 0.00597
+        },
+        {
+          "feature": "FAF",
+          "mean_abs_shap": 0.00533
+        },
+        {
+          "feature": "FAVC",
+          "mean_abs_shap": 0.00437
+        },
+        {
+          "feature": "CAEC",
+          "mean_abs_shap": 0.00432
+        },
+        {
+          "feature": "NCP",
+          "mean_abs_shap": 0.00312
+        },
+        {
+          "feature": "MTRANS",
+          "mean_abs_shap": 0.0018
+        },
+        {
+          "feature": "SCC",
+          "mean_abs_shap": 0.00117
+        },
+        {
+          "feature": "family_history_with_overweight",
+          "mean_abs_shap": 0.00077
+        },
+        {
+          "feature": "SMOKE",
+          "mean_abs_shap": 5e-05
+        }
+      ]
+    },
+    "lifestyle_only": {
+      "method": "TreeExplainer",
+      "feature_order": [
+        "Age",
+        "FCVC",
+        "NCP",
+        "CH2O",
+        "FAF",
+        "TUE",
+        "Gender",
+        "family_history_with_overweight",
+        "FAVC",
+        "CAEC",
+        "SMOKE",
+        "SCC",
+        "CALC",
+        "MTRANS"
+      ],
+      "ranked_importance": [
+        {
+          "feature": "Gender",
+          "mean_abs_shap": 0.04702
+        },
+        {
+          "feature": "FCVC",
+          "mean_abs_shap": 0.03963
+        },
+        {
+          "feature": "family_history_with_overweight",
+          "mean_abs_shap": 0.03798
+        },
+        {
+          "feature": "Age",
+          "mean_abs_shap": 0.03598
+        },
+        {
+          "feature": "CALC",
+          "mean_abs_shap": 0.02911
+        },
+        {
+          "feature": "CAEC",
+          "mean_abs_shap": 0.0253
+        },
+        {
+          "feature": "NCP",
+          "mean_abs_shap": 0.02073
+        },
+        {
+          "feature": "TUE",
+          "mean_abs_shap": 0.01663
+        },
+        {
+          "feature": "MTRANS",
+          "mean_abs_shap": 0.01516
+        },
+        {
+          "feature": "FAF",
+          "mean_abs_shap": 0.01433
+        },
+        {
+          "feature": "CH2O",
+          "mean_abs_shap": 0.01406
+        },
+        {
+          "feature": "FAVC",
+          "mean_abs_shap": 0.01255
+        },
+        {
+          "feature": "SCC",
+          "mean_abs_shap": 0.00363
+        },
+        {
+          "feature": "SMOKE",
+          "mean_abs_shap": 0.00095
+        }
+      ]
+    },
+    "bmi_baseline": {
+      "method": "TreeExplainer",
+      "feature_order": [
+        "BMI"
+      ],
+      "ranked_importance": [
+        {
+          "feature": "BMI",
+          "mean_abs_shap": 0.23863
+        }
+      ]
+    }
+  }
+}

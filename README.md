@@ -152,6 +152,56 @@ obesity-prediction-ml/
 
 ---
 
+## ObesitySense AI V2.0 (Explainable Multi-Model Suite)
+
+Version 2.0 extends the original V1.0 application under `/api/v2/*` and `frontend/` while preserving all V1.0 routes (`/api/health`, `/api/metadata`, `/api/predict`) and `static/` UI unchanged.
+
+### V2.0 Architecture
+- **Backend (`app/v2/`)**: Modular FastAPI router, centralized config (`app/v2/core/config.py`), independent model registry (`app/v2/core/model_registry.py`), inference service (`app/v2/services/inference.py`), SHAP explainability service (`app/v2/services/explainability.py`), What-If simulator (`app/v2/services/simulator.py`), and consent-enforced SQLite history store (`app/v2/services/history.py`).
+- **Models (`models/v2/`)**: Trained on deduplicated UCI #544 (`2,087` unique rows: `1,669` train / `418` holdout):
+  - **Full-Feature GradientBoosting (16 features)**: `97.37%` holdout accuracy, `0.9728` macro F1.
+  - **Lifestyle-Only RandomForest (14 features, Height & Weight excluded)**: `84.69%` holdout accuracy, `0.8434` macro F1.
+  - **BMI-Only DecisionTree Baseline (1 feature)**: `94.26%` holdout accuracy, `0.9424` macro F1.
+- **Frontend (`frontend/`)**: React 18, TypeScript, Vite, Tailwind CSS dashboard with 7 routes: Overview (`/`), Prediction (`/predict`), Explainability (`/explain`), What-If Simulator (`/simulator`), Model Comparison (`/comparison`), History (`/history`), and About & Responsible AI (`/about`).
+
+### V2.0 API Endpoints (`/api/v2`)
+- `GET /api/v2/health` — Model registry, metadata, and SQLite database health.
+- `GET /api/v2/models` — Feature scopes and holdout evaluation metrics.
+- `POST /api/v2/predict` — Single-model or `compare_all` inference (optional opt-in save when `save_to_history=true` and `consent_accepted=true`).
+- `GET /api/v2/explain/global` — Global mean `|SHAP|` importance per model.
+- `POST /api/v2/explain` — Local SHAP feature contributions for a selected model.
+- `POST /api/v2/simulate` — What-If model sensitivity simulation.
+- `GET /api/v2/history` | `POST /api/v2/history` | `DELETE /api/v2/history/{id}` | `DELETE /api/v2/history` — Consent-enforced anonymized prediction history.
+
+### V2.0 Environment, Database & Privacy
+- Copy `.env.example` to `.env` to configure `APP_ENV`, `DATABASE_URL` (default `sqlite:///./data/v2_history.db`), `HISTORY_RETENTION_DAYS` (default `30`), `HISTORY_MAX_RECORDS` (default `100`), `CORS_ORIGINS`, and `VITE_API_BASE_URL`.
+- **Database Initialization**: The SQLite schema (`assessment_history`) initializes automatically on first history access or health check, or manually via:
+  ```bash
+  python -c "from app.v2.services.history import history_store; history_store.init_schema()"
+  ```
+- **Privacy & Consent**: History persistence is off by default and enforced server-side (`consent_accepted=true` required; otherwise HTTP `400`). Zero PII is stored, and expired records are automatically pruned per `HISTORY_RETENTION_DAYS`.
+
+### Running V2.0 Locally & Building Frontend
+```bash
+# 1. Backend API (port 8000)
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# 2. Frontend Dev Server (port 5173, proxies /api -> 127.0.0.1:8000)
+cd frontend
+npm install
+npm run dev
+
+# 3. Frontend Production Build & Checks
+npm run typecheck
+npm test
+npm run build
+
+# 4. Backend Test Suite (V1.0 + V2.0)
+pytest tests/ -v
+```
+
+---
+
 ## Disclaimer
 
 This project is intended solely for **educational and informational purposes**. It is not a medical device and must not be used for clinical diagnosis or treatment decisions.

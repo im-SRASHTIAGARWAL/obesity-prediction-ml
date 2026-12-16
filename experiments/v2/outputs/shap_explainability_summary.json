@@ -1,0 +1,257 @@
+{
+  "note": "SHAP feature contributions reflect statistical model attributions, NOT causal effects.",
+  "full_feature_global_shap": {
+    "Weight": 0.19323,
+    "Height": 0.05125,
+    "Gender": 0.04334,
+    "Age": 0.01123,
+    "CH2O": 0.00919,
+    "FCVC": 0.0087,
+    "TUE": 0.00566,
+    "FAF": 0.00532,
+    "CALC": 0.00512,
+    "CAEC": 0.00378,
+    "FAVC": 0.00342,
+    "NCP": 0.00264,
+    "family_history_with_overweight": 0.00233,
+    "MTRANS": 0.00232,
+    "SCC": 0.00221,
+    "SMOKE": 5e-05
+  },
+  "lifestyle_only_global_shap": {
+    "Gender": 0.04702,
+    "FCVC": 0.03963,
+    "family_history_with_overweight": 0.03798,
+    "Age": 0.03598,
+    "CALC": 0.02911,
+    "CAEC": 0.0253,
+    "NCP": 0.02073,
+    "TUE": 0.01663,
+    "MTRANS": 0.01516,
+    "FAF": 0.01433,
+    "CH2O": 0.01406,
+    "FAVC": 0.01255,
+    "SCC": 0.00363,
+    "SMOKE": 0.00095
+  },
+  "full_feature_local_examples": [
+    {
+      "sample_index": 0,
+      "predicted_class": "Overweight_Level_II",
+      "top_contributions": [
+        {
+          "feature": "Weight",
+          "value": "72.713611",
+          "shap_value": 0.3419
+        },
+        {
+          "feature": "FAVC",
+          "value": "no",
+          "shap_value": 0.2382
+        },
+        {
+          "feature": "Height",
+          "value": "1.5891",
+          "shap_value": 0.2055
+        },
+        {
+          "feature": "TUE",
+          "value": "1.0",
+          "shap_value": 0.0542
+        },
+        {
+          "feature": "Age",
+          "value": "19.955257",
+          "shap_value": 0.0286
+        },
+        {
+          "feature": "FAF",
+          "value": "1.32417",
+          "shap_value": 0.0192
+        }
+      ]
+    },
+    {
+      "sample_index": 1,
+      "predicted_class": "Obesity_Type_I",
+      "top_contributions": [
+        {
+          "feature": "Weight",
+          "value": "109.0",
+          "shap_value": 0.5263
+        },
+        {
+          "feature": "Height",
+          "value": "1.77",
+          "shap_value": 0.1684
+        },
+        {
+          "feature": "CH2O",
+          "value": "1.0",
+          "shap_value": -0.1662
+        },
+        {
+          "feature": "FAF",
+          "value": "2.0",
+          "shap_value": 0.1169
+        },
+        {
+          "feature": "Gender",
+          "value": "Male",
+          "shap_value": 0.1067
+        },
+        {
+          "feature": "FCVC",
+          "value": "3.0",
+          "shap_value": -0.0297
+        }
+      ]
+    },
+    {
+      "sample_index": 2,
+      "predicted_class": "Obesity_Type_III",
+      "top_contributions": [
+        {
+          "feature": "Weight",
+          "value": "128.114161",
+          "shap_value": 0.486
+        },
+        {
+          "feature": "Gender",
+          "value": "Female",
+          "shap_value": 0.3095
+        },
+        {
+          "feature": "FCVC",
+          "value": "3.0",
+          "shap_value": 0.0025
+        },
+        {
+          "feature": "TUE",
+          "value": "0.966181",
+          "shap_value": 0.0014
+        },
+        {
+          "feature": "CAEC",
+          "value": "Sometimes",
+          "shap_value": 0.0006
+        },
+        {
+          "feature": "MTRANS",
+          "value": "Public_Transportation",
+          "shap_value": -0.0001
+        }
+      ]
+    }
+  ],
+  "lifestyle_only_local_examples": [
+    {
+      "sample_index": 0,
+      "predicted_class": "Overweight_Level_II",
+      "top_contributions": [
+        {
+          "feature": "FAVC",
+          "value": "no",
+          "shap_value": 0.3362
+        },
+        {
+          "feature": "TUE",
+          "value": "1.0",
+          "shap_value": 0.0856
+        },
+        {
+          "feature": "family_history_with_overweight",
+          "value": "yes",
+          "shap_value": 0.0723
+        },
+        {
+          "feature": "NCP",
+          "value": "3.856434",
+          "shap_value": 0.0625
+        },
+        {
+          "feature": "Gender",
+          "value": "Female",
+          "shap_value": 0.0596
+        },
+        {
+          "feature": "CAEC",
+          "value": "Sometimes",
+          "shap_value": 0.0373
+        }
+      ]
+    },
+    {
+      "sample_index": 1,
+      "predicted_class": "Obesity_Type_I",
+      "top_contributions": [
+        {
+          "feature": "Gender",
+          "value": "Male",
+          "shap_value": 0.1052
+        },
+        {
+          "feature": "Age",
+          "value": "30.0",
+          "shap_value": 0.0801
+        },
+        {
+          "feature": "MTRANS",
+          "value": "Automobile",
+          "shap_value": 0.0728
+        },
+        {
+          "feature": "FAF",
+          "value": "2.0",
+          "shap_value": 0.0559
+        },
+        {
+          "feature": "CALC",
+          "value": "Sometimes",
+          "shap_value": 0.0409
+        },
+        {
+          "feature": "family_history_with_overweight",
+          "value": "yes",
+          "shap_value": 0.0368
+        }
+      ]
+    },
+    {
+      "sample_index": 2,
+      "predicted_class": "Obesity_Type_III",
+      "top_contributions": [
+        {
+          "feature": "FCVC",
+          "value": "3.0",
+          "shap_value": 0.2478
+        },
+        {
+          "feature": "Gender",
+          "value": "Female",
+          "shap_value": 0.2002
+        },
+        {
+          "feature": "CALC",
+          "value": "Sometimes",
+          "shap_value": 0.0869
+        },
+        {
+          "feature": "family_history_with_overweight",
+          "value": "yes",
+          "shap_value": 0.0722
+        },
+        {
+          "feature": "NCP",
+          "value": "3.0",
+          "shap_value": 0.0469
+        },
+        {
+          "feature": "CAEC",
+          "value": "Sometimes",
+          "shap_value": 0.0385
+        }
+      ]
+    }
+  ]
+}

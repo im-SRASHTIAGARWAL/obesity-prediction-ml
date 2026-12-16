@@ -1,0 +1,127 @@
+|--- BMI <= 29.89
+|   |--- BMI <= 24.92
+|   |   |--- BMI <= 18.48
+|   |   |   |--- class: Insufficient_Weight
+|   |   |--- BMI >  18.48
+|   |   |   |--- BMI <= 19.12
+|   |   |   |   |--- BMI <= 19.03
+|   |   |   |   |   |--- BMI <= 18.58
+|   |   |   |   |   |   |--- class: Normal_Weight
+|   |   |   |   |   |--- BMI >  18.58
+|   |   |   |   |   |   |--- class: Normal_Weight
+|   |   |   |   |--- BMI >  19.03
+|   |   |   |   |   |--- BMI <= 19.04
+|   |   |   |   |   |   |--- class: Insufficient_Weight
+|   |   |   |   |   |--- BMI >  19.04
+|   |   |   |   |   |   |--- class: Insufficient_Weight
+|   |   |   |--- BMI >  19.12
+|   |   |   |   |--- BMI <= 24.17
+|   |   |   |   |   |--- BMI <= 22.80
+|   |   |   |   |   |   |--- class: Normal_Weight
+|   |   |   |   |   |--- BMI >  22.80
+|   |   |   |   |   |   |--- class: Normal_Weight
+|   |   |   |   |--- BMI >  24.17
+|   |   |   |   |   |--- BMI <= 24.20
+|   |   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |   |   |--- BMI >  24.20
+|   |   |   |   |   |   |--- class: Normal_Weight
+|   |--- BMI >  24.92
+|   |   |--- BMI <= 26.97
+|   |   |   |--- BMI <= 26.81
+|   |   |   |   |--- BMI <= 26.22
+|   |   |   |   |   |--- BMI <= 25.71
+|   |   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |   |   |--- BMI >  25.71
+|   |   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |   |--- BMI >  26.22
+|   |   |   |   |   |--- BMI <= 26.23
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |   |--- BMI >  26.23
+|   |   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |--- BMI >  26.81
+|   |   |   |   |--- BMI <= 26.83
+|   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |--- BMI >  26.83
+|   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |--- BMI >  26.97
+|   |   |   |--- BMI <= 27.71
+|   |   |   |   |--- BMI <= 27.70
+|   |   |   |   |   |--- BMI <= 27.68
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |   |--- BMI >  27.68
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |--- BMI >  27.70
+|   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |--- BMI >  27.71
+|   |   |   |   |--- BMI <= 28.28
+|   |   |   |   |   |--- BMI <= 28.26
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |   |--- BMI >  28.26
+|   |   |   |   |   |   |--- class: Overweight_Level_I
+|   |   |   |   |--- BMI >  28.28
+|   |   |   |   |   |--- class: Overweight_Level_II
+|--- BMI >  29.89
+|   |--- BMI <= 34.39
+|   |   |--- BMI <= 30.37
+|   |   |   |--- BMI <= 30.35
+|   |   |   |   |--- BMI <= 29.96
+|   |   |   |   |   |--- BMI <= 29.93
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |   |   |--- BMI >  29.93
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |--- BMI >  29.96
+|   |   |   |   |   |--- BMI <= 30.14
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |   |   |--- BMI >  30.14
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |--- BMI >  30.35
+|   |   |   |   |--- BMI <= 30.36
+|   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |   |   |--- BMI >  30.36
+|   |   |   |   |   |--- BMI <= 30.36
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |   |   |--- BMI >  30.36
+|   |   |   |   |   |   |--- class: Overweight_Level_II
+|   |   |--- BMI >  30.37
+|   |   |   |--- BMI <= 34.05
+|   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |--- BMI >  34.05
+|   |   |   |   |--- BMI <= 34.11
+|   |   |   |   |   |--- BMI <= 34.08
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |   |   |--- BMI >  34.08
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |   |--- BMI >  34.11
+|   |   |   |   |   |--- class: Obesity_Type_I
+|   |--- BMI >  34.39
+|   |   |--- BMI <= 39.26
+|   |   |   |--- BMI <= 35.18
+|   |   |   |   |--- BMI <= 34.55
+|   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |   |--- BMI >  34.55
+|   |   |   |   |   |--- BMI <= 34.69
+|   |   |   |   |   |   |--- class: Obesity_Type_I
+|   |   |   |   |   |--- BMI >  34.69
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |--- BMI >  35.18
+|   |   |   |   |--- BMI <= 36.76
+|   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |   |--- BMI >  36.76
+|   |   |   |   |   |--- BMI <= 38.70
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |   |   |--- BMI >  38.70
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |--- BMI >  39.26
+|   |   |   |--- BMI <= 39.81
+|   |   |   |   |--- BMI <= 39.69
+|   |   |   |   |   |--- BMI <= 39.39
+|   |   |   |   |   |   |--- class: Obesity_Type_III
+|   |   |   |   |   |--- BMI >  39.39
+|   |   |   |   |   |   |--- class: Obesity_Type_III
+|   |   |   |   |--- BMI >  39.69
+|   |   |   |   |   |--- BMI <= 39.73
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |   |   |--- BMI >  39.73
+|   |   |   |   |   |   |--- class: Obesity_Type_II
+|   |   |   |--- BMI >  39.81
+|   |   |   |   |--- class: Obesity_Type_III

@@ -14,6 +14,8 @@ from app.insights import (
     get_bmi_reference_band,
 )
 from app.schemas import ClassProbability, PredictionRequest, PredictionResponse
+from app.v2.core.config import settings as v2_settings
+from app.v2.router import v2_router
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(BASE_DIR, "models", "obesity_random_forest.pkl")
@@ -47,8 +49,8 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=list(v2_settings.cors_origins),
+    allow_credentials="*" not in v2_settings.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -67,6 +69,7 @@ def load_artifacts() -> None:
 
 
 load_artifacts()
+app.include_router(v2_router)
 
 
 @app.get("/api/health")
