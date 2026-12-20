@@ -41,6 +41,7 @@ class V2Settings:
     base_dir: Path
     v2_models_dir: Path
     database_url: str
+    obesitysense_db_path: Path | None
     history_retention_days: int
     history_max_records: int
     cors_origins: tuple[str, ...]
@@ -58,12 +59,15 @@ class V2Settings:
         cors_origins = tuple(
             origin.strip() for origin in cors_raw.split(",") if origin.strip()
         ) or ("*",)
+        db_path_env = (os.getenv("OBESITYSENSE_DB_PATH") or "").strip()
+        obesitysense_db_path = Path(db_path_env) if db_path_env else None
         return cls(
             app_env=os.getenv("APP_ENV", "development"),
             debug=os.getenv("DEBUG", "false").lower() in ("1", "true", "yes"),
             base_dir=base_dir,
             v2_models_dir=v2_models_dir,
             database_url=os.getenv("DATABASE_URL", "sqlite:///./data/v2_history.db"),
+            obesitysense_db_path=obesitysense_db_path,
             history_retention_days=_parse_positive_int(
                 os.getenv("HISTORY_RETENTION_DAYS"), default=30, minimum=1
             ),

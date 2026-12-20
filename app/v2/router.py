@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from app.v2.core.config import settings
@@ -58,6 +59,32 @@ def v2_health():
         metadata_error=registry.metadata_error,
         database_available=history_store.is_healthy(),
     )
+
+
+@v2_router.get("/ready", response_model=V2HealthResponse)
+def v2_ready():
+    avail = registry.availability_summary()
+    all_models_ok = bool(avail) and all(avail.values())
+    db_ok = history_store.is_healthy()
+    loaded_count = sum(1 for v in avail.values() if v)
+    if all_models_ok and db_ok:
+        status = "ok"
+    elif loaded_count > 0 or db_ok:
+        status = "degraded"
+    else:
+        status = "unavailable"
+
+    payload = V2HealthResponse(
+        status=status,
+        app_env=settings.app_env,
+        models_available=avail,
+        metadata_loaded=bool(registry.experiment_metadata),
+        metadata_error=registry.metadata_error,
+        database_available=db_ok,
+    )
+    if not (all_models_ok and db_ok):
+        return JSONResponse(status_code=503, content=payload.model_dump())
+    return payload
 
 
 @v2_router.get("/models", response_model=V2ModelsResponse)

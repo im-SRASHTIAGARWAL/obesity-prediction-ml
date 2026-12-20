@@ -215,6 +215,11 @@ def test_database_failure_handled_safely(monkeypatch):
     assert health.status_code == 200
     assert health.json()["database_available"] is False
 
+    ready = client.get("/api/v2/ready")
+    assert ready.status_code == 503
+    assert ready.json()["database_available"] is False
+    assert ready.json()["status"] in ("degraded", "unavailable")
+
     for call in (
         lambda: client.get("/api/v2/history"),
         lambda: client.delete("/api/v2/history/abc"),
@@ -224,3 +229,35 @@ def test_database_failure_handled_safely(monkeypatch):
         assert resp.status_code == 503
         assert "temporarily unavailable" in resp.json()["detail"].lower()
         assert "sqlite" not in resp.json()["detail"].lower()
+
+
+def test_ready_endpoint_returns_200_when_models_and_db_healthy(isolated_history_store):
+    ready = client.get("/api/v2/ready")
+    assert ready.status_code == 200
+    body = ready.json()
+    assert body["status"] == "ok"
+    assert body["database_available"] is True
+    assert all(body["models_available"].values())
+
+
+def test_ready_endpoint_returns_503_when_model_unavailable(isolated_history_store, monkeypatch):
+    monkeypatch.setattr(
+        v2_router_module.registry,
+        "availability_summary",
+        lambda: {"full_feature": True, "lifestyle_only": False, "bmi_baseline": True},
+    )
+    ready = client.get("/api/v2/ready")
+    assert ready.status_code == 503
+    body = ready.json()
+    assert body["status"] == "degraded"
+    assert body["database_available"] is True
+    assert body["models_available"]["lifestyle_only"] is False
+
+
+def test_whitespace_obesitysense_db_path_falls_back_to_database_url(monkeypatch):
+    from app.v2.core.config import V2Settings
+
+    monkeypatch.setenv("OBESITYSENSE_DB_PATH", "   ")
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///./data/v2_history.db")
+    cfg = V2Settings.from_env()
+    assert cfg.obesitysense_db_path is None

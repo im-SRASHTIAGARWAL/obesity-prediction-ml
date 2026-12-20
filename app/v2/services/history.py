@@ -57,7 +57,11 @@ class HistoryStore:
         self.db_path = (
             db_path
             if db_path is not None
-            else resolve_sqlite_path(settings.database_url, settings.base_dir)
+            else (
+                settings.obesitysense_db_path
+                if settings.obesitysense_db_path is not None
+                else resolve_sqlite_path(settings.database_url, settings.base_dir)
+            )
         )
         self.retention_days = (
             retention_days

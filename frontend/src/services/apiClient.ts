@@ -15,7 +15,7 @@ import type {
   V2SimulateResponse,
 } from '../types/api';
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '';
+const BASE_URL = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || '').replace(/\/+$/, '');
 
 export class ApiError extends Error {
   status: number;
